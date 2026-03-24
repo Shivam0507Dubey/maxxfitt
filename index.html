@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAX FIT — Mumbai, Chembur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@200;300;400;500;600&family=Barlow+Condensed:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:#080808;color:#e8e2d9;font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;cursor:default}
+
+:root{
+  --cream:#e8e2d9;
+  --gold:#c9a84c;
+  --gold-light:#e8c96a;
+  --dark:#080808;
+  --dark2:#0f0f0f;
+  --dark3:#181818;
+  --border:rgba(201,168,76,0.2);
+  --border-dim:rgba(255,255,255,0.07);
+  --muted:rgba(232,226,217,0.45);
+}
+
+/* ── PAGE LOADER ── */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:#080808;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:24px;
+  transition:opacity 0.8s ease, visibility 0.8s;
+}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;letter-spacing:0.08em;
+  color:var(--cream);
+  opacity:0;animation:fadeInUp 0.8s 0.3s forwards;
+}
+.loader-logo span{color:var(--gold)}
+.loader-bar{
+  width:180px;height:1px;background:rgba(255,255,255,0.1);
+  position:relative;overflow:hidden;
+}
+.loader-bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:loaderSweep 1.2s ease forwards;
+}
+@keyframes loaderSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:0 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:76px;
+  transition:background 0.5s,height 0.4s,box-shadow 0.4s;
+}
+#nav.scrolled{
+  background:rgba(8,8,8,0.95);
+  backdrop-filter:blur(20px);
+  height:64px;
+  box-shadow:0 1px 0 var(--border-dim);
+}
+.nav-wordmark{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;letter-spacing:0.06em;
+  color:var(--cream);text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-wordmark .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--gold);
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:0.6}}
+.nav-links{
+  display:flex;align-items:center;gap:40px;list-style:none;
+}
+.nav-links a{
+  font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:400;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color 0.3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:100%;height:1px;
+  background:var(--gold);transition:right 0.3s ease;
+}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{right:0}
+.nav-cta-btn{
+  font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--dark);background:var(--gold);
+  padding:11px 28px;text-decoration:none;
+  border-radius:2px;
+  transition:background 0.3s,transform 0.2s,box-shadow 0.3s;
+  box-shadow:0 0 0 0 rgba(201,168,76,0.4);
+}
+.nav-cta-btn:hover{
+  background:var(--gold-light);transform:translateY(-1px);
+  box-shadow:0 8px 30px rgba(201,168,76,0.25);
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(0.7) brightness(0.45);
+  transform:scale(1.08);
+  animation:heroZoom 12s ease-out forwards;
+}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(to top, #080808 0%, rgba(8,8,8,0.3) 50%, transparent 100%),
+    linear-gradient(to right, rgba(8,8,8,0.7) 0%, transparent 60%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 60px 100px;
+  max-width:900px;
+}
+.hero-eyebrow{
+  font-family:'Outfit',sans-serif;font-size:0.72rem;font-weight:400;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;
+  display:flex;align-items:center;gap:16px;
+  opacity:0;animation:fadeInUp 0.9s 1.4s forwards;
+}
+.hero-eyebrow::before{
+  content:'';display:block;width:50px;height:1px;background:var(--gold);
+}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.8rem,8.5vw,9.5rem);
+  line-height:0.95;font-weight:900;
+  letter-spacing:-0.02em;
+  color:var(--cream);margin-bottom:36px;
+  opacity:0;animation:fadeInUp 0.9s 1.6s forwards;
+}
+.hero-h1 em{
+  font-style:italic;color:var(--gold);display:block;
+}
+.hero-tagline{
+  font-size:1.05rem;font-weight:300;line-height:1.75;
+  color:rgba(232,226,217,0.7);
+  max-width:520px;margin-bottom:52px;
+  opacity:0;animation:fadeInUp 0.9s 1.8s forwards;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:24px;
+  opacity:0;animation:fadeInUp 0.9s 2s forwards;
+}
+.btn-gold{
+  font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:500;
+  letter-spacing:0.18em;text-transform:uppercase;
+  background:var(--gold);color:var(--dark);
+  padding:16px 40px;text-decoration:none;border-radius:2px;
+  transition:background 0.3s,box-shadow 0.3s,transform 0.2s;
+  display:inline-block;
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,0.3)}
+.btn-outline{
+  font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:400;
+  letter-spacing:0.18em;text-transform:uppercase;
+  border:1px solid rgba(232,226,217,0.3);color:var(--cream);
+  padding:16px 40px;text-decoration:none;border-radius:2px;
+  transition:border-color 0.3s,background 0.3s,transform 0.2s;
+  display:inline-block;
+}
+.btn-outline:hover{border-color:var(--gold);background:rgba(201,168,76,0.05);transform:translateY(-2px)}
+.hero-scroll-hint{
+  position:absolute;bottom:36px;right:60px;z-index:3;
+  display:flex;align-items:center;gap:12px;
+  font-family:'Outfit',sans-serif;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);
+  opacity:0;animation:fadeInUp 0.9s 2.4s forwards;
+}
+.scroll-line{
+  width:48px;height:1px;background:var(--muted);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{width:48px;opacity:0.4}50%{width:72px;opacity:1}}
+
+/* ── TICKER ── */
+.ticker-wrap{
+  overflow:hidden;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--dark2);padding:16px 0;
+}
+.ticker-track{
+  display:flex;gap:0;
+  animation:ticker 28s linear infinite;
+  white-space:nowrap;
+}
+.ticker-item{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);
+  padding:0 56px;display:flex;align-items:center;gap:56px;
+}
+.ticker-item .sep{color:var(--gold);font-size:0.5rem}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── STATS ── */
+.stats-section{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--border-dim);
+}
+.stat-cell{
+  padding:56px 48px;
+  border-right:1px solid var(--border-dim);
+  position:relative;overflow:hidden;
+  transition:background 0.4s;
+}
+.stat-cell:last-child{border-right:none}
+.stat-cell::before{
+  content:'';position:absolute;bottom:0;left:0;right:100%;height:2px;
+  background:var(--gold);transition:right 0.5s ease;
+}
+.stat-cell:hover::before{right:0}
+.stat-cell:hover{background:rgba(201,168,76,0.04)}
+.stat-number{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:3.8rem;font-weight:700;line-height:1;
+  color:var(--cream);margin-bottom:8px;
+  letter-spacing:-0.01em;
+}
+.stat-number .unit{font-size:1.8rem;color:var(--gold)}
+.stat-label{
+  font-family:'Outfit',sans-serif;font-size:0.72rem;font-weight:400;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);
+}
+
+/* ── SECTION UTILS ── */
+.section-tag{
+  font-family:'Outfit',sans-serif;font-size:0.68rem;font-weight:400;
+  letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:14px;margin-bottom:20px;
+}
+.section-tag::before{content:'';display:block;width:32px;height:1px;background:var(--gold)}
+.section-h{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,4.5vw,5rem);
+  font-weight:700;line-height:1.08;
+  color:var(--cream);
+}
+.section-h em{font-style:italic;color:var(--gold)}
+.section-body{
+  font-size:0.95rem;font-weight:300;line-height:1.85;
+  color:var(--muted);
+}
+
+/* ── ABOUT ── */
+.about-section{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:600px;border-bottom:1px solid var(--border-dim);
+}
+.about-visual{
+  position:relative;overflow:hidden;
+}
+.about-visual img{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(0.6) brightness(0.8);
+  transition:transform 0.8s ease, filter 0.5s;
+}
+.about-visual:hover img{transform:scale(1.04);filter:saturate(0.85) brightness(0.9)}
+.about-visual::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right, transparent 60%, var(--dark) 100%);
+}
+.about-overlay-num{
+  position:absolute;bottom:40px;left:40px;z-index:2;
+  font-family:'Barlow Condensed',sans-serif;font-size:8rem;font-weight:800;
+  color:rgba(201,168,76,0.08);line-height:1;letter-spacing:-0.04em;
+  pointer-events:none;
+}
+.about-text{
+  padding:80px 72px;
+  display:flex;flex-direction:column;justify-content:center;gap:28px;
+}
+.about-features{margin-top:8px;display:flex;flex-direction:column;gap:0}
+.feat-item{
+  display:flex;align-items:flex-start;gap:20px;
+  padding:20px 0;border-bottom:1px solid var(--border-dim);
+}
+.feat-item:first-child{border-top:1px solid var(--border-dim)}
+.feat-idx{
+  font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:600;
+  letter-spacing:0.12em;color:var(--gold);padding-top:2px;min-width:28px;
+}
+.feat-body strong{
+  display:block;font-family:'Outfit',sans-serif;font-size:0.88rem;font-weight:500;
+  color:var(--cream);margin-bottom:4px;letter-spacing:0.02em;
+}
+.feat-body p{font-size:0.84rem;color:var(--muted);line-height:1.65}
+
+/* ── COACHING SECTION ── */
+.coaching-section{padding:100px 60px;border-bottom:1px solid var(--border-dim)}
+.coaching-header{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;
+  margin-bottom:72px;
+}
+.coaching-intro .section-body{max-width:420px;margin-top:16px}
+.coaching-ctas{display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.coaching-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border-dim);border:1px solid var(--border-dim);
+}
+.coaching-card{
+  background:var(--dark2);padding:48px 36px;
+  position:relative;overflow:hidden;
+  transition:background 0.4s;
+}
+.coaching-card::after{
+  content:'';position:absolute;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(circle at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  opacity:0;transition:opacity 0.4s;pointer-events:none;
+}
+.coaching-card:hover{background:var(--dark3)}
+.coaching-card:hover::after{opacity:1}
+.card-glyph{
+  font-size:2.2rem;margin-bottom:24px;display:block;
+  filter:grayscale(0.3);
+}
+.card-h{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--cream);margin-bottom:12px;
+}
+.card-p{font-size:0.84rem;color:var(--muted);line-height:1.7}
+.card-line{
+  position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--gold);transition:width 0.5s ease;
+}
+.coaching-card:hover .card-line{width:100%}
+
+/* ── TEAM ── */
+.team-section{padding:100px 60px;border-bottom:1px solid var(--border-dim);overflow:hidden}
+.team-header{margin-bottom:64px}
+.team-header .section-body{max-width:560px;margin-top:16px}
+.trainers-track{
+  display:flex;gap:20px;
+  /* horizontal scroll on small screens */
+}
+.trainer-card{
+  flex:1;min-width:0;
+  background:var(--dark2);
+  border:1px solid var(--border-dim);
+  padding:36px 28px;
+  position:relative;overflow:hidden;
+  transition:border-color 0.4s,transform 0.4s;
+}
+.trainer-card:hover{border-color:var(--border);transform:translateY(-6px)}
+.trainer-avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(201,168,76,0.3),rgba(201,168,76,0.05));
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;
+  color:var(--gold);margin-bottom:20px;
+  transition:background 0.4s;
+}
+.trainer-card:hover .trainer-avatar{background:linear-gradient(135deg,rgba(201,168,76,0.5),rgba(201,168,76,0.1))}
+.trainer-name{
+  font-family:'Outfit',sans-serif;font-size:0.88rem;font-weight:500;
+  color:var(--cream);letter-spacing:0.04em;margin-bottom:4px;
+}
+.trainer-role{
+  font-family:'Outfit',sans-serif;font-size:0.7rem;font-weight:300;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);
+}
+.trainer-card .shine{
+  position:absolute;top:-80px;right:-80px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+/* ── HOURS SECTION ── */
+.hours-section{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--border-dim);
+}
+.hours-left{
+  padding:80px 72px;
+  border-right:1px solid var(--border-dim);
+}
+.hours-grid{
+  margin-top:36px;
+  display:flex;flex-direction:column;gap:0;
+}
+.hours-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 0;border-bottom:1px solid var(--border-dim);
+  transition:background 0.3s;padding-left:4px;padding-right:4px;
+}
+.hours-row:first-child{border-top:1px solid var(--border-dim)}
+.hours-day{
+  font-family:'Outfit',sans-serif;font-size:0.82rem;font-weight:400;
+  letter-spacing:0.08em;color:var(--muted);
+}
+.hours-time{
+  font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:400;
+  letter-spacing:0.06em;color:var(--cream);
+}
+.hours-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:24px;
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);
+  font-family:'Outfit',sans-serif;font-weight:400;
+}
+.hours-badge::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--gold);animation:pulse 2s infinite;
+}
+.hours-right{
+  display:flex;flex-direction:column;
+}
+.location-block{
+  padding:48px 72px;border-bottom:1px solid var(--border-dim);
+  flex:1;
+}
+.location-block .section-tag{margin-bottom:16px}
+.address-text{
+  font-size:0.95rem;font-weight:300;line-height:1.9;color:var(--muted);
+  margin-bottom:20px;
+}
+.map-link{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:400;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+  border-bottom:1px solid var(--border);padding-bottom:4px;
+  transition:border-color 0.3s,gap 0.3s;
+}
+.map-link:hover{border-color:var(--gold);gap:16px}
+.contact-block{
+  padding:48px 72px;flex:1;
+}
+.contact-block .section-tag{margin-bottom:20px}
+.phone-link{
+  font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:600;
+  letter-spacing:0.02em;color:var(--cream);text-decoration:none;
+  display:block;margin-bottom:24px;
+  transition:color 0.3s;
+}
+.phone-link:hover{color:var(--gold)}
+.contact-grid{display:flex;flex-direction:column;gap:12px}
+.contact-item{
+  display:flex;align-items:center;gap:14px;
+  font-family:'Outfit',sans-serif;font-size:0.8rem;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);
+  text-decoration:none;transition:color 0.3s;
+}
+.contact-item:hover{color:var(--gold)}
+.contact-icon{
+  width:36px;height:36px;border:1px solid var(--border-dim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;flex-shrink:0;
+  transition:border-color 0.3s,background 0.3s;
+}
+.contact-item:hover .contact-icon{border-color:var(--border);background:rgba(201,168,76,0.05)}
+
+/* ── GALLERY ── */
+.gallery-section{border-bottom:1px solid var(--border-dim)}
+.gallery-header{
+  padding:72px 60px 48px;
+  display:flex;justify-content:space-between;align-items:flex-end;
+}
+.gallery-header .btn-outline{font-size:0.72rem;padding:12px 28px}
+.gallery-mosaic{
+  display:grid;
+  grid-template-columns:5fr 3fr 3fr;
+  grid-template-rows:320px 260px;
+  gap:2px;
+}
+.g-item{overflow:hidden;position:relative}
+.g-item img{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(0.5) brightness(0.75);
+  transition:filter 0.6s ease, transform 0.8s ease;
+}
+.g-item:hover img{filter:saturate(0.9) brightness(0.9);transform:scale(1.04)}
+.g-item:first-child{grid-row:1/3}
+.g-item::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top, rgba(8,8,8,0.5) 0%, transparent 60%);
+  pointer-events:none;
+}
+.g-label{
+  position:absolute;bottom:20px;left:20px;z-index:2;
+  font-family:'Outfit',sans-serif;font-size:0.65rem;font-weight:400;
+  letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,226,217,0.6);
+}
+
+/* ── CTA FINAL ── */
+.cta-section{
+  position:relative;overflow:hidden;
+  padding:120px 60px;
+  display:flex;align-items:center;justify-content:space-between;gap:60px;
+  border-bottom:1px solid var(--border-dim);
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+.cta-bg-text{
+  position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  font-family:'Barlow Condensed',sans-serif;font-size:22rem;font-weight:800;
+  color:rgba(255,255,255,0.018);line-height:1;letter-spacing:-0.04em;
+  pointer-events:none;user-select:none;
+}
+.cta-left{max-width:640px;position:relative}
+.cta-left .section-h{margin:12px 0 20px}
+.cta-left .section-body{max-width:480px}
+.cta-right{
+  position:relative;
+  display:flex;flex-direction:column;gap:16px;flex-shrink:0;
+}
+
+/* ── SOCIAL ── */
+.social-section{
+  padding:48px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border-dim);
+}
+.social-label{
+  font-family:'Outfit',sans-serif;font-size:0.68rem;font-weight:400;
+  letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);
+}
+.social-links{display:flex;gap:2px}
+.social-link{
+  width:50px;height:50px;border:1px solid var(--border-dim);
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;color:var(--muted);
+  font-family:'Outfit',sans-serif;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;
+  transition:color 0.3s,background 0.3s,border-color 0.3s;
+}
+.social-link:hover{color:var(--dark);background:var(--gold);border-color:var(--gold)}
+
+/* ── FOOTER ── */
+footer{
+  padding:80px 60px 0;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:60px;
+  border-top:1px solid var(--border-dim);
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;letter-spacing:0.05em;
+  color:var(--cream);text-decoration:none;display:block;margin-bottom:16px;
+}
+.footer-desc{font-size:0.84rem;font-weight:300;line-height:1.8;color:var(--muted);max-width:240px}
+.footer-col h5{
+  font-family:'Outfit',sans-serif;font-size:0.65rem;font-weight:500;
+  letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:22px;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-col ul a{
+  font-size:0.85rem;font-weight:300;color:var(--muted);text-decoration:none;
+  transition:color 0.3s;
+}
+.footer-col ul a:hover{color:var(--cream)}
+.footer-bottom{
+  margin-top:60px;padding:24px 60px;
+  border-top:1px solid var(--border-dim);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-bottom span{
+  font-size:0.75rem;font-weight:300;color:var(--muted);
+  letter-spacing:0.06em;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.reveal-left{transform:translateX(-40px)}
+.reveal.reveal-right{transform:translateX(40px)}
+.reveal.in-view{opacity:1;transform:none}
+
+/* stagger children */
+.stagger > *{
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.stagger.in-view > *:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stagger.in-view > *:nth-child(2){opacity:1;transform:none;transition-delay:0.08s}
+.stagger.in-view > *:nth-child(3){opacity:1;transform:none;transition-delay:0.16s}
+.stagger.in-view > *:nth-child(4){opacity:1;transform:none;transition-delay:0.24s}
+.stagger.in-view > *:nth-child(5){opacity:1;transform:none;transition-delay:0.32s}
+.stagger.in-view > *:nth-child(6){opacity:1;transform:none;transition-delay:0.4s}
+.stagger.in-view > *:nth-child(7){opacity:1;transform:none;transition-delay:0.48s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  #nav{padding:0 32px}
+  .nav-links{display:none}
+  .hero-content{padding:0 40px 80px}
+  .about-section{grid-template-columns:1fr}
+  .about-visual{height:400px}
+  .about-text{padding:60px 40px}
+  .coaching-section{padding:72px 40px}
+  .coaching-header{grid-template-columns:1fr}
+  .coaching-grid{grid-template-columns:1fr 1fr}
+  .coaching-ctas{align-items:flex-start}
+  .team-section{padding:72px 40px}
+  .trainers-track{overflow-x:auto;gap:12px}
+  .trainer-card{min-width:200px}
+  .hours-section{grid-template-columns:1fr}
+  .hours-left{border-right:none;border-bottom:1px solid var(--border-dim)}
+  .hours-left, .location-block, .contact-block{padding:48px 40px}
+  .gallery-header{padding:48px 40px 32px;flex-direction:column;align-items:flex-start;gap:20px}
+  .gallery-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .g-item:first-child{grid-row:auto}
+  .cta-section{padding:80px 40px;flex-direction:column;align-items:flex-start}
+  .cta-bg-text{font-size:12rem}
+  .social-section{padding:40px}
+  footer{grid-template-columns:1fr 1fr;padding:60px 40px 0}
+  .footer-bottom{padding:20px 40px}
+  .stats-section{grid-template-columns:1fr 1fr}
+  .stat-cell{border-bottom:1px solid var(--border-dim)}
+}
+@media(max-width:600px){
+  .hero-h1{font-size:3.2rem}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .coaching-grid{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+  .stats-section{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">MAX <span>FIT</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="https://www.anytimefitness.co.in" class="nav-wordmark">
+    <span class="dot"></span>
+    MAX FIT
+  </a>
+  <ul class="nav-links">
+    <li><a href="https://www.google.com/maps/place/MAXFIT/@19.0424779,72.8980882,17.06z/data=!4m6!3m5!1s0x3be7c9b94e5cdd65:0xa94e6134c2a4dce3!8m2!3d19.0441837!4d72.8961558!16s%2Fg%2F11y629w_5c?entry=ttu&g_ep=EgoyMDI2MDMxOC4xIKXMDSoASAFQAw%3D%3D">Find A Gym</a></li>
+    <li><a href="">Why Join</a></li>
+    <li><a href="">Training</a></li>
+    <li><a href="">Franchise</a></li>
+    <li><a href="">Blog</a></li>
+    <li><a href="">Careers</a></li>
+  </ul>
+  <a href="" class="nav-cta-btn" target="_blank">Try Us Free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://zynkdesign.com/wp-content/uploads/2024/01/Fusion-Gym-2-scaled.jpg" alt="Gym interior">
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Mumbai, Chembur · Open 6am - 12am</p>
+    <h1 class="hero-h1">
+      Strengthen<br>
+      <em>Everything.</em>
+    </h1>
+    <p class="hero-tagline">From calves to confidence — join a community with a personalised plan built around your abilities, your body, and your goals.</p>
+    <div class="hero-actions">
+      <a href="" class="btn-gold" target="_blank">Start Free Trial</a>
+      <a href="" class="btn-outline" target="_blank">Membership Enquiry</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">24/7 Access <span class="sep">◆</span></span>
+    <span class="ticker-item">Personalised Coaching <span class="sep">◆</span></span>
+    <span class="ticker-item">5,500+ Global Gyms <span class="sep">◆</span></span>
+    <span class="ticker-item">Nutrition Guidance <span class="sep">◆</span></span>
+    <span class="ticker-item">Certified Trainers <span class="sep">◆</span></span>
+    <span class="ticker-item">360° Health Approach <span class="sep">◆</span></span>
+    <span class="ticker-item">Chembur, Mumbai <span class="sep">◆</span></span>
+    <span class="ticker-item">24/7 Security <span class="sep">◆</span></span>
+    <span class="ticker-item">24/7 Access <span class="sep">◆</span></span>
+    <span class="ticker-item">Personalised Coaching <span class="sep">◆</span></span>
+    <span class="ticker-item">5,500+ Global Gyms <span class="sep">◆</span></span>
+    <span class="ticker-item">Nutrition Guidance <span class="sep">◆</span></span>
+    <span class="ticker-item">Certified Trainers <span class="sep">◆</span></span>
+    <span class="ticker-item">360° Health Approach <span class="sep">◆</span></span>
+    <span class="ticker-item">Chembur, Mumbai <span class="sep">◆</span></span>
+    <span class="ticker-item">24/7 Security <span class="sep">◆</span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section stagger">
+  <div class="stat-cell">
+    <div class="stat-number">24<span class="unit">/7</span></div>
+    <div class="stat-label">Gym Access, Always Open</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">5,500<span class="unit">+</span></div>
+    <div class="stat-label">Gyms Worldwide</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">6</div>
+    <div class="stat-label">Expert Certified Trainers</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">360<span class="unit">°</span></div>
+    <div class="stat-label">Total Health Approach</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="why">
+  <div class="about-visual reveal reveal-left">
+    <img src="https://anytimefitness.blob.core.windows.net/club-profile-photos/defaults/club-culture/Large_ClubProfileClubCulturePhoto1.jpg" alt="Club Culture">
+    <div class="about-overlay-num">AF</div>
+  </div>
+  <div class="about-text reveal reveal-right">
+    <div>
+      <p class="section-tag">Who We Are</p>
+      <h2 class="section-h">Build something<br><em>stronger</em><br>than muscles.</h2>
+    </div>
+    <p class="section-body">What sets us apart from other gyms is the people inside our four walls. At Anytime Fitness Chembur, we help you tackle anything standing in the way of a healthier you — together. Fitness journeys don't follow a straight line, and our coaches are experts at getting you back on track.</p>
+    <div class="about-features">
+      <div class="feat-item">
+        <span class="feat-idx">01</span>
+        <div class="feat-body">
+          <strong>Personalised Plans</strong>
+          <p>Your coach creates a plan built for your abilities, body, and goals — never generic.</p>
+        </div>
+      </div>
+      <div class="feat-item">
+        <span class="feat-idx">02</span>
+        <div class="feat-body">
+          <strong>24 / 7 Secure Access</strong>
+          <p>Train whenever you want with round-the-clock security and surveillance.</p>
+        </div>
+      </div>
+      <div class="feat-item">
+        <span class="feat-idx">03</span>
+        <div class="feat-body">
+          <strong>Global Gym Access</strong>
+          <p>One membership unlocks 5,500+ Anytime Fitness clubs across the world.</p>
+        </div>
+      </div>
+      <div class="feat-item">
+        <span class="feat-idx">04</span>
+        <div class="feat-body">
+          <strong>Coaching App</strong>
+          <p>Connect with your coach anytime via the Anytime Fitness Coaching app.</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:8px">
+      <a href="" class="btn-gold" target="_blank">Get 1-Day Trial</a>
+    </div>
+  </div>
+</section>
+
+<!-- COACHING -->
+<section class="coaching-section" id="coaching">
+  <div class="coaching-header reveal">
+    <div class="coaching-intro">
+      <p class="section-tag">Training vs Coaching</p>
+      <h2 class="section-h">We don't just<br><em>train</em> you.</h2>
+      <p class="section-body">A trainer tells you what to do. A coach works with you — listens, adapts, and doesn't stop thinking about your progress when the workout is finished.</p>
+    </div>
+    <div class="coaching-ctas">
+      <a href="" class="btn-outline" target="_blank">Learn About Training</a>
+      <a href="" class="btn-gold" target="_blank">Ask Us a Question</a>
+    </div>
+  </div>
+  <div class="coaching-grid stagger">
+    <div class="coaching-card">
+      <span class="card-glyph">🎯</span>
+      <h3 class="card-h">Custom Plans</h3>
+      <p class="card-p">No plan is created until your coach truly understands you — your body, your schedule, your life.</p>
+      <div class="card-line"></div>
+    </div>
+    <div class="coaching-card">
+      <span class="card-glyph">🥗</span>
+      <h3 class="card-h">Nutrition Guidance</h3>
+      <p class="card-p">Fuel your workouts and your life with nutrition coaching that complements your training plan.</p>
+      <div class="card-line"></div>
+    </div>
+    <div class="coaching-card">
+      <span class="card-glyph">📲</span>
+      <h3 class="card-h">Always Connected</h3>
+      <p class="card-p">Message your coach anytime through the app. Accountability doesn't stop at the gym door.</p>
+      <div class="card-line"></div>
+    </div>
+    <div class="coaching-card">
+      <span class="card-glyph">🏆</span>
+      <h3 class="card-h">Real Results</h3>
+      <p class="card-p">From weight loss to strength gains, our 360° approach tackles the areas other gyms simply can't.</p>
+      <div class="card-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="staff">
+  <div class="team-header reveal">
+    <p class="section-tag">The People</p>
+    <h2 class="section-h">Meet your team<br>in <em>Chembur.</em></h2>
+    <p class="section-body">Open 24/7, our certified trainers bring personalised coaching, accountability, and genuine support to every session.</p>
+  </div>
+  <div class="trainers-track stagger">
+    <div class="trainer-card">
+      <div class="shine"></div>
+      <div class="trainer-avatar">J</div>
+      <div class="trainer-name">Jennifer Mistry</div>
+      <div class="trainer-role">Certified Trainer</div>
+    </div>
+    <div class="trainer-card">
+      <div class="shine"></div>
+      <div class="trainer-avatar">J</div>
+      <div class="trainer-name">Jilani Shaikh</div>
+      <div class="trainer-role">Certified Trainer</div>
+    </div>
+    <div class="trainer-card">
+      <div class="shine"></div>
+      <div class="trainer-avatar">S</div>
+      <div class="trainer-name">Saud Ansari</div>
+      <div class="trainer-role">Certified Trainer</div>
+    </div>
+    <div class="trainer-card">
+      <div class="shine"></div>
+      <div class="trainer-avatar">S</div>
+      <div class="trainer-name">Sameer Khan</div>
+      <div class="trainer-role">Certified Trainer</div>
+    </div>
+    <div class="trainer-card">
+      <div class="shine"></div>
+      <div class="trainer-avatar">N</div>
+      <div class="trainer-name">Nadeem Khan</div>
+      <div class="trainer-role">Certified Trainer</div>
+    </div>
+    <div class="trainer-card">
+      <div class="shine"></div>
+      <div class="trainer-avatar">N</div>
+      <div class="trainer-name">Nilesh Soni</div>
+      <div class="trainer-role">Certified Trainer</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS + LOCATION + CONTACT -->
+<section class="hours-section" id="amenities">
+  <div class="hours-left reveal">
+    <p class="section-tag">Staffed Hours</p>
+    <h2 class="section-h" style="font-size:2.4rem">When we're<br><em>here for you.</em></h2>
+    <div class="hours-grid">
+      <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">10:00 am – 8:00 pm</span></div>
+      <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">10:00 am – 8:00 pm</span></div>
+      <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">10:00 am – 8:00 pm</span></div>
+      <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">10:00 am – 8:00 pm</span></div>
+      <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">10:00 am – 8:00 pm</span></div>
+      <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">10:00 am – 8:00 pm</span></div>
+      <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10:00 am – 8:00 pm</span></div>
+    </div>
+    <div class="hours-badge">Gym access 24 / 7 · 365 days</div>
+  </div>
+  <div class="hours-right">
+    <div class="location-block reveal">
+      <p class="section-tag">Location</p>
+      <p class="address-text">Cubic Mall, 1st Floor, C.G. Road<br>Opp. Borla Society, Vasant Vihar Complex<br>Chembur, Mumbai — Maharashtra 400074</p>
+      <a href="https://maps.google.com/maps?daddr=19.04583,72.89888&hl=en" class="map-link" target="_blank">
+        ↗ &nbsp;Open in Google Maps
+      </a>
+    </div>
+    <div class="contact-block reveal" id="connect">
+      <p class="section-tag">Contact</p>
+      <a href="tel:+919867955722" class="phone-link">+91 98679 55722</a>
+      <div class="contact-grid">
+        <a href="" class="contact-item" target="_blank">
+          <span class="contact-icon">✉</span>Email the Club
+        </a>
+        <a href="" class="contact-item" target="_blank">
+          <span class="contact-icon">◈</span>Membership Enquiry
+        </a>
+        <a href="" class="contact-item" target="_blank">
+          <span class="contact-icon">★</span>Book Free Trial
+        </a>
+        <a href="" class="contact-item" target="_blank">
+          <span class="contact-icon">◎</span>Send Feedback
+        </a>
+        <a href="" class="contact-item" target="_blank">
+          <span class="contact-icon">⊕</span>AF Safe Policy
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="amenities-gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <p class="section-tag">Inside the Club</p>
+      <h2 class="section-h">Take a look<br><em>around.</em></h2>
+    </div>
+    <a href="" class="btn-outline" target="_blank">Try Us For Free →</a>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="g-item">
+      <img src="https://anytimefitness.blob.core.windows.net/club-profile-photos/defaults/interior/Large_ClubProfileInteriorOverviewPhoto1.jpg" alt="Interior Overview">
+      <span class="g-label">Interior</span>
+    </div>
+    <div class="g-item">
+      <img src="https://anytimefitness.blob.core.windows.net/club-profile-photos/defaults/strength/Large_ClubProfileStrengthPhoto2.jpg" alt="Strength">
+      <span class="g-label">Strength</span>
+    </div>
+    <div class="g-item">
+      <img src="https://anytimefitness.blob.core.windows.net/club-profile-photos/defaults/cardio/Large_ClubProfileCardioPhoto1.jpg" alt="Cardio">
+      <span class="g-label">Cardio</span>
+    </div>
+    <div class="g-item">
+      <img src="https://anytimefitness.blob.core.windows.net/club-profile-photos/defaults/pt/Large_ClubProfilePersonalTrainingPhoto1.jpg" alt="Personal Training">
+      <span class="g-label">Personal Training</span>
+    </div>
+    <div class="g-item">
+      <img src="https://anytimefitness.blob.core.windows.net/club-profile-photos/defaults/studio/Large_ClubProfileStudioClassPhoto2.jpg" alt="Studio">
+      <span class="g-label">Studio</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="plans">
+  <div class="cta-bg-text" aria-hidden="true">JOIN</div>
+  <div class="cta-left reveal">
+    <p class="section-tag">We're Ready If You Are</p>
+    <h2 class="section-h">Start your<br><em>journey</em> today.</h2>
+    <p class="section-body">Our coaches and supportive community will welcome you with open arms. Come train with us — your first session is completely free.</p>
+  </div>
+  <div class="cta-right reveal">
+    <a href="" class="btn-gold" target="_blank">Try Us For Free</a>
+    <a href="" class="btn-outline" target="_blank">Membership Enquiry</a>
+    <a href="" class="btn-outline" target="_blank">Contact Us</a>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<div class="social-section">
+  <span class="social-label">Connect With Us</span>
+  <div class="social-links">
+    <a href="https://www.facebook.com/afchemburmumbai/" class="social-link" target="_blank">FB</a>
+    <a href="https://www.instagram.com/anytimefitnesschembur/" class="social-link" target="_blank">IG</a>
+    <a href="https://www.youtube.com/" class="social-link" target="_blank">YT</a>
+    <a href="https://twitter.com/ATFitnessIN" class="social-link" target="_blank">TW</a>
+    <a href="https://www.linkedin.com/company/" class="social-link" target="_blank">LI</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="https" class="footer-logo">Anytime Fitness</a>
+    <p class="footer-desc">Your neighbourhood gym in Chembur, Mumbai. Built for convenience, results, and community. Open 24/7.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Company</h5>
+    <ul>
+      <li><a href="">About Us</a></li>
+      <li><a href="">Press Release</a></li>
+      <li><a href="">Employee Wellness</a></li>
+      <li><a href="">Privacy Policy</a></li>
+      <li><a href="">Terms & Conditions</a></li>
+      <li><a href="">Preferred Vendors</a></li>
+      <li><a href="">Accessibility</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Gyms</h5>
+    <ul>
+      <li><a href="">Find a Gym</a></li>
+      <li><a href="">Own a Gym</a></li>
+      <li><a href="">Franchise Info</a></li>
+      <li><a href="">Franchise Login</a></li>
+    </ul>
+    <h5 style="margin-top:28px">Members</h5>
+    <ul>
+      <li><a href="">FAQs</a></li>
+      <li><a href="">Contact Us</a></li>
+      <li><a href="">Get Marathon Ready</a></li>
+      <li><a href="">Events & Gallery</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Social</h5>
+    <ul>
+      <li><a href="https://www.instagram.com/">Instagram (Chembur)</a></li>
+      <li><a href="https://www.facebook.com/fchemburmumbai/">Facebook (Chembur)</a></li>
+      <li><a href="https://www.facebook.com/AitnessIN/">Facebook (India)</a></li>
+      <li><a href="https://www.linkedin.com/company/anytima/">LinkedIn</a></li>
+      <li><a href="https://twitter.com/ATFi">Twitter</a></li>
+      <li><a href="https://www.youtube.com/channel/UCjPawyN0WAe">YouTube</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Anytime Fitness India. All rights reserved.</span>
+  <span>Chembur, Mumbai · Maharashtra 400074 · Open 24/7</span>
+</div>
+
+<script>
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1600);
+});
+
+// ── NAV SCROLL ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, {passive:true});
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal, .stagger');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12, rootMargin:'0px 0px -60px 0px'});
+revealEls.forEach(el => io.observe(el));
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target, unitHTML='') {
+  const start = performance.now();
+  const duration = 1800;
+  const step = ts => {
+    const p = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const val = Math.floor(target * ease);
+    el.innerHTML = val.toLocaleString() + unitHTML;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statCells = document.querySelectorAll('.stat-cell');
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const numEl = entry.target.querySelector('.stat-number');
+    if (!numEl) return;
+    const text = numEl.textContent.trim();
+    if (text.includes('24')) {
+      numEl.innerHTML = '24<span class="unit">/7</span>';
+    } else if (text.includes('5,500') || text.includes('5500')) {
+      animateCounter(numEl, 5500, '<span class="unit">+</span>');
+    } else if (text.includes('360')) {
+      numEl.innerHTML = '360<span class="unit">°</span>';
+    } else if (text.includes('6')) {
+      animateCounter(numEl, 6, '');
+    }
+    counterIO.unobserve(entry.target);
+  });
+}, {threshold: 0.5});
+statCells.forEach(c => counterIO.observe(c));
+
+// ── HOURS ROW HOVER GLOW ──
+document.querySelectorAll('.hours-row').forEach(row => {
+  row.addEventListener('mouseenter', () => {
+    row.style.background = 'rgba(201,168,76,0.04)';
+    row.style.paddingLeft = '12px';
+    row.style.transition = 'all 0.3s ease';
+  });
+  row.addEventListener('mouseleave', () => {
+    row.style.background = '';
+    row.style.paddingLeft = '4px';
+  });
+});
+</script>
+</body>
+</html>
